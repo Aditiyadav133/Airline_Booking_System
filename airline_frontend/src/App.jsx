@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { Analytics } from '@vercel/analytics/react'
 import AppLayout from './components/layout/AppLayout'
 import AdminLayout from './components/layout/AdminLayout'
 import AdminRoute from './routes/AdminRoute'
@@ -25,36 +26,39 @@ import AdminBookingsPage from './pages/admin/AdminBookingsPage'
 
 export default function App() {
   return (
-    <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<HomePage />} />
-        <Route path="login" element={<LoginPage />} />
-        <Route path="register" element={<RegisterPage />} />
-        <Route path="flights" element={<FlightsPage />} />
-        <Route path="flights/:flightId" element={<SeatSelectionPage />} />
-        <Route path="flights/:flightId/seats" element={<SeatSelectionPage />} />
+    <>
+      <Routes>
+        <Route element={<AppLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+          <Route path="flights" element={<FlightsPage />} />
+          <Route path="flights/:flightId" element={<SeatSelectionPage />} />
+          <Route path="flights/:flightId/seats" element={<SeatSelectionPage />} />
 
-        <Route path="booking/:bookingId/passengers" element={<ProtectedRoute><PassengerDetailsPage /></ProtectedRoute>} />
-        <Route path="booking/:bookingId/payment" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
-        <Route path="booking/:bookingId/confirmation" element={<ProtectedRoute><ConfirmationPage /></ProtectedRoute>} />
-        <Route path="my-bookings" element={<ProtectedRoute><MyBookingsPage /></ProtectedRoute>} />
-        <Route path="my-bookings/:bookingId" element={<ProtectedRoute><BookingDetailsPage /></ProtectedRoute>} />
-        <Route path="profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+          <Route path="booking/:bookingId/passengers" element={<ProtectedRoute><PassengerDetailsPage /></ProtectedRoute>} />
+          <Route path="booking/:bookingId/payment" element={<ProtectedRoute><PaymentPage /></ProtectedRoute>} />
+          <Route path="booking/:bookingId/confirmation" element={<ProtectedRoute><ConfirmationPage /></ProtectedRoute>} />
+          <Route path="my-bookings" element={<ProtectedRoute><MyBookingsPage /></ProtectedRoute>} />
+          <Route path="my-bookings/:bookingId" element={<ProtectedRoute><BookingDetailsPage /></ProtectedRoute>} />
+          <Route path="profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
 
-        <Route path="admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
-          <Route index element={<AdminDashboardPage />} />
-          <Route path="airlines" element={<AdminAirlinesPage />} />
-          <Route path="airports" element={<AdminAirportsPage />} />
-          <Route path="aircraft" element={<AdminAircraftPage />} />
-          <Route path="flights" element={<AdminFlightsPage />} />
-          <Route path="bookings" element={<AdminBookingsPage />} />
-          <Route path="bookings/:bookingId" element={<BookingDetailsPage adminMode />} />
+          <Route path="admin" element={<AdminRoute><AdminLayout /></AdminRoute>}>
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="airlines" element={<AdminAirlinesPage />} />
+            <Route path="airports" element={<AdminAirportsPage />} />
+            <Route path="aircraft" element={<AdminAircraftPage />} />
+            <Route path="flights" element={<AdminFlightsPage />} />
+            <Route path="bookings" element={<AdminBookingsPage />} />
+            <Route path="bookings/:bookingId" element={<BookingDetailsPage adminMode />} />
+          </Route>
+
+          <Route path="unauthorized" element={<UnauthorizedPage />} />
+          <Route path="home" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
-
-        <Route path="unauthorized" element={<UnauthorizedPage />} />
-        <Route path="home" element={<Navigate to="/" replace />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+      </Routes>
+      <Analytics />
+    </>
   )
 }
