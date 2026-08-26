@@ -42,32 +42,50 @@ public class SecurityConfig {
         http
             .csrf(csrf -> csrf.disable())
 
-            // Enable CORS
             .cors(cors -> {})
 
             .sessionManagement(session ->
-                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
 
             .authorizeHttpRequests(auth -> auth
 
+                // =========================
+                // AUTHENTICATION
+                // =========================
                 .requestMatchers("/api/auth/**")
                 .permitAll()
+
+                // =========================
+                // PUBLIC AIRPORTS
+                // =========================
                 .requestMatchers(
-                		HttpMethod.GET,
-                		"/api/airports/")
+                    HttpMethod.GET,
+                    "/api/airports/**"
+                )
                 .permitAll()
+
+                // =========================
+                // PUBLIC FLIGHTS
+                // =========================
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/flights/**"
                 )
                 .permitAll()
 
+                // =========================
+                // PUBLIC SEATS
+                // =========================
                 .requestMatchers(
                     HttpMethod.GET,
                     "/api/seats/**"
                 )
                 .permitAll()
 
+                // =========================
+                // ADMIN - AIRPORTS/AIRLINES/AIRCRAFT/FLIGHTS
+                // =========================
                 .requestMatchers(
                     HttpMethod.POST,
                     "/api/airports/**",
@@ -101,9 +119,15 @@ public class SecurityConfig {
                 )
                 .hasRole("ADMIN")
 
+                // =========================
+                // ADMIN
+                // =========================
                 .requestMatchers("/api/admin/**")
                 .hasRole("ADMIN")
 
+                // =========================
+                // EVERYTHING ELSE
+                // =========================
                 .anyRequest()
                 .authenticated()
             )
